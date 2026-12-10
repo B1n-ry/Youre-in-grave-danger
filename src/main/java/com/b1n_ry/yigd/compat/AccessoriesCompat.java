@@ -34,7 +34,16 @@ public class AccessoriesCompat implements InvModCompat<Map<String, AccessoriesIn
 
     @Override
     public void clear(ServerPlayer player) {
-        AccessoriesCapability.getOptionally(player).ifPresent(inv -> inv.reset(false));
+        AccessoriesCapability.getOptionally(player).ifPresent(inv -> {
+            for (AccessoriesContainer container : inv.getContainers().values()) {
+                ExpandedSimpleContainer[] inventories = { container.getAccessories(), container.getCosmeticAccessories() };
+                for (ExpandedSimpleContainer inventory : inventories) {
+                    for (int i = 0; i < inventory.getContainerSize(); i++) {
+                        inventory.setItem(i, ItemStack.EMPTY);
+                    }
+                }
+            }
+        });
     }
 
     @Override
